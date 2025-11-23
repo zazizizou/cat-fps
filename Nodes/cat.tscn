@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://dqm2brv1kd3lg"]
+
+[ext_resource type="PackedScene" uid="uid://synhepodqugt" path="res://Assets/Cat.blend" id="1_ckers"]
+[ext_resource type="Script" uid="uid://buqrfquy2k331" path="res://Assets/cat.gd" id="2_uiukw"]
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_ckers"]
+frustum_focal_length = 14.57
+frustum_near = 0.015
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uiukw"]
+radius = 0.15429688
+height = 0.46212387
+
+[node name="cat_player" type="Node3D"]
+
+[node name="Cat" parent="." instance=ExtResource("1_ckers")]
+script = ExtResource("2_uiukw")
+
+[node name="CameraSupport" type="Node3D" parent="Cat"]
+
+[node name="Camera3D" type="Camera3D" parent="Cat/CameraSupport"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.0004980564, 0.13725802, 0.13544637)
+attributes = SubResource("CameraAttributesPhysical_ckers")
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cat"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.14886475, 0.0120334625)
+shape = SubResource("CapsuleShape3D_uiukw")

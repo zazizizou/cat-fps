@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://dw0s5behddi68"]
+
+[ext_resource type="PackedScene" uid="uid://dqm2brv1kd3lg" path="res://Nodes/cat.tscn" id="1_4fo7i"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4fo7i"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_skbo5"]
+sky_material = SubResource("ProceduralSkyMaterial_4fo7i")
+
+[sub_resource type="Environment" id="Environment_f8pfq"]
+background_mode = 2
+sky = SubResource("Sky_skbo5")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4fo7i"]
+albedo_color = Color(0.53141063, 0.37049356, 0.2017918, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4fo7i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_skbo5"]
+size = Vector3(1.4702148, 0.057373047, 1.5070801)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skbo5"]
+albedo_color = Color(0.39581978, 0.5854866, 0.58749247, 1)
+
+[node name="Test Scene" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_f8pfq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="cat_player" parent="." instance=ExtResource("1_4fo7i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.10055822, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(3.2395957, 0, 0, 0, 1, 0, 0, 0, 2.5322053, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_4fo7i")
+mesh = SubResource("PlaneMesh_4fo7i")
+skeleton = NodePath("StaticBody3D")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
+transform = Transform3D(0.3086805, 0, 0, 0, 1, 0, 0, 0, 0.39491266, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
+transform = Transform3D(3.2395957, 0, 0, 0, 1, 0, 0, 0, 2.5322053, 0.761653, -0.01965332, 0.43305904)
+shape = SubResource("BoxShape3D_skbo5")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(0.69565344, 0, 0, 0, 0.50581145, 0, 0, 0, 0.43024677, 0, 0, 1.1682216)
+use_collision = true
+material = SubResource("StandardMaterial3D_skbo5")

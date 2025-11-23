@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+/Refs/
+
+.DS_Store
+
+*.blend1
